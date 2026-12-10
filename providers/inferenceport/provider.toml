@@ -1,0 +1,9 @@
+# InferencePort AI Lightning: OpenAI-compatible P2G API (Bearer API key from https://console.inferenceport.ai).
+# Endpoints: POST /v1/chat/completions, POST /v1/images/generations, GET /v1/models.
+# Source: https://github.com/sharktide/InferencePort-Lightning (src/payg/chat.py, src/payg/media.py, src/gen/models_registry.py)
+name = "InferencePort AI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+env = ["INFERENCEPORT_API_KEY"]
+api = "https://api.inferenceport.ai/v1"
+doc = "https://inferenceport-ai.readthedocs.io"

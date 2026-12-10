@@ -1,0 +1,38 @@
+# Lightning-Text v2: InferencePort's own model router (also accepted as `lightning-text-v2`
+# and `inferenceport-ai/lightning`). It picks an upstream model per request, so there is no
+# single lab model to point base_model at: host-unique, full definition.
+# Source: InferencePort catalog (GET https://api.inferenceport.ai/gen/models and /v1/models),
+# built from src/models/text.json in https://github.com/sharktide/InferencePort-Lightning:
+# context_length 128000, max_output_length 32000, input ["text", "image"], output ["text"],
+# supported_features tools, json_mode, streaming, structured_outputs;
+# pricing_per_million_tokens 0.75 (one unified price for input and output), no cache pricing.
+# Release date: the catalog's `created` timestamp (1767225600 = 2026-01-01).
+# The catalog does not list image MIME types, so input stays generic.
+schema = 2
+name = "Lightning"
+description = "InferencePort's adaptive text and vision router that picks a model per request for chat, reasoning, coding and tool calls"
+family = "model-router"
+open_weights = false
+release_date = "2026-01-01"
+
+[modalities]
+input = ["text", "image"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = false }
+structured_output = true
+temperature = true
+top_p = true
+top_k = false
+
+[limit]
+context = 128_000
+output = 32_000
+
+[cost.text.input]
+price = 0.75
+
+[cost.text.output]
+price = 0.75
